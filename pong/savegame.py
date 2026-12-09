@@ -7,7 +7,7 @@ Separado do config.json de proposito:
 
 import json
 import os
-import sys
+import caminhos
 
 from entities.shop import INFO, ShopItem
 
@@ -21,12 +21,7 @@ SAVE_VERSION = 2
 
 
 def save_path():
-    """Pasta do executavel quando empacotado, senao a pasta do projeto."""
-    if getattr(sys, "frozen", False):
-        base = os.path.dirname(sys.executable)
-    else:
-        base = os.path.dirname(os.path.abspath(__file__))
-    return os.path.join(base, SAVE_NAME)
+    return os.path.join(caminhos.pasta_app(), SAVE_NAME)
 
 
 def _cap(item):

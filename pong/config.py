@@ -6,7 +6,7 @@ antes da persistencia do jogo estar aplicada.
 
 import json
 import os
-import sys
+import caminhos
 
 CONFIG_NAME = "config.json"
 CONFIG_VERSION = 1
@@ -23,11 +23,8 @@ DEFAULTS = {
 
 
 def config_path():
-    if getattr(sys, "frozen", False):
-        base = os.path.dirname(sys.executable)
-    else:
-        base = os.path.dirname(os.path.abspath(__file__))
-    return os.path.join(base, CONFIG_NAME)
+
+    return os.path.join(caminhos.pasta_app(), CONFIG_NAME)
 
 
 def sanitize(dados):
