@@ -10,7 +10,6 @@ from settings import Settings
 
 
 class Ball:
-    last_hit_side = None      # "left" / "right" — padrao da classe
     def __init__(
         self,
         center,
@@ -47,14 +46,21 @@ class Ball:
         )
 
     def reset(self, direction=1):
+        """Volta ao ponto de saque, respeitando o teto do nivel e o sinal."""
         self.pos.xy = self.spawn.xy
-        angle = math.radians(random.uniform(-25, 25))
+        self.last_hit_side = None
+
+        sentido = 1.0 if direction >= 0 else -1.0
+        angulo = math.radians(random.uniform(12.0, 28.0))
+        if random.random() < 0.5:
+            angulo = -angulo
+
         velocidade = min(
             self.base_speed * self.speed_factor,
-            Settings.BALL_HARD_MAX_SPEED,
+            self.max_speed_now,
         )
         self.velocity = (
-            Vector2(math.cos(angle) * direction, math.sin(angle)) * velocidade
+            Vector2(sentido * math.cos(angulo), math.sin(angulo)) * velocidade
         )
 
     def stop(self):
@@ -62,7 +68,7 @@ class Ball:
         self.velocity.xy = (0.0, 0.0)
 
     def clone(self):
-        """Segunda bola: mesma posição e velocidade, componente Y espelhada."""
+        """Segunda bola: mesma posicao, desvio garantido e velocidade intacta."""
         outra = Ball(
             (self.pos.x, self.pos.y),
             radius=self.radius,
@@ -72,18 +78,30 @@ class Ball:
         )
         outra.speed_factor = self.speed_factor
         outra.last_hit_side = self.last_hit_side
+        outra.spawn = Vector2(self.spawn)
 
-        vy = -self.velocity.y
-        if abs(vy) < 60:
-            vy = -120 if self.velocity.y >= 0 else 120
-        outra.velocity = Vector2(self.velocity.x, vy)
+        velocidade = self.velocity.length()
+        if velocidade < 1e-6:
+            outra.velocity = Vector2(0.0, 0.0)
+            return outra
+
+        horizontal = 1.0 if self.velocity.x >= 0 else -1.0
+        vertical = -1.0 if self.velocity.y >= 0 else 1.0
+
+        # no minimo 25% da velocidade em Y, sem mexer no modulo total
+        seno = min(max(0.25, abs(self.velocity.y) / velocidade), 0.95)
+        cosseno = math.sqrt(1.0 - seno * seno)
+
+        outra.velocity = (
+            Vector2(horizontal * cosseno, vertical * seno) * velocidade
+        )
         return outra
 
     def scale_speed(self, multiplier, ceil):
-        if self.velocity.length() == 0:
+        velocidade = self.velocity.length()
+        if velocidade < 1e-6:
             return
-        alvo = min(self.velocity.length() * multiplier, ceil)
-        self.velocity.scale_to_length(alvo)
+        self.velocity.scale_to_length(min(velocidade * multiplier, ceil))
 
     def integrate(self, dt):
         """Só move. Quem resolve as colisões é a cena, que conhece a quadra."""

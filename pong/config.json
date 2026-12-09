@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "resolution": [
+    960,
+    600
+  ],
+  "fullscreen": true,
+  "volume": 0.1,
+  "paddle_color": "classic",
+  "paddle_model": "classic",
+  "owned_models": [
+    "classic"
+  ]
+}

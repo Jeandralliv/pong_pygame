@@ -18,6 +18,7 @@ class MenuScene(Scene):
             return [
                 ("1 jogador — contra o computador", "solo"),
                 ("2 jogadores — gamepad vs teclado", "versus"),
+                ("OPÇÕES", "options"),
             ]
         return [(nome, (nome, cfg)) for nome, cfg in Settings.DIFFICULTIES]
 
@@ -31,7 +32,9 @@ class MenuScene(Scene):
             if escolha == "solo":
                 self.step = "difficulty"
                 self.index = 0
-            else:
+            elif escolha == "options":
+                self.game.open_options()
+            elif escolha == "versus":
                 self.game.start_match(mode="versus")
             return
 

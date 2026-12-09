@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "shops": {
+    "left": {
+      "coins": 6.5,
+      "levels": {
+        "paddle_size": 0.0,
+        "magnet": 0.0,
+        "ball_size": 0.0,
+        "ball_speed": 0.05
+      },
+      "purchases": {
+        "paddle_size": 0,
+        "magnet": 0,
+        "ball_size": 0,
+        "ball_speed": 1
+      },
+      "models": [
+        "classic"
+      ],
+      "model": "classic"
+    },
+    "right": {
+      "coins": 4.0,
+      "levels": {
+        "paddle_size": 0.0,
+        "magnet": 0.0,
+        "ball_size": 0.0,
+        "ball_speed": 0.0
+      },
+      "purchases": {
+        "paddle_size": 0,
+        "magnet": 0,
+        "ball_size": 0,
+        "ball_speed": 0
+      },
+      "models": [
+        "classic"
+      ],
+      "model": "classic"
+    }
+  }
+}

@@ -25,6 +25,34 @@ class Settings:
     PADDLE_MARGIN = 40
     PADDLE_SPEED = 560
 
+# ----- janela -----
+    RESOLUTION_SCALES = (1.0, 1.25, 1.5, 1.75, 2.0)
+
+    # ----- audio -----
+    AUDIO_VOLUME_DEFAULT = 0.7
+    AUDIO_VOLUME_STEP = 0.1
+    AUDIO_VOLUME_BAR_CELLS = 10
+
+    # ----- cores de raquete -----
+    PADDLE_PALETTE = (
+        ("classic", "BRANCA", (238, 240, 248)),
+        ("cyan", "CIANO", (90, 220, 255)),
+        ("amber", "AMBAR", (255, 200, 90)),
+        ("magenta", "MAGENTA", (240, 110, 220)),
+        ("lime", "LIMA", (150, 240, 120)),
+        ("orange", "LARANJA", (255, 150, 70)),
+        ("red",     "VERMELHA", (235,  70,  80)),
+        ("green",   "VERDE",    ( 80, 220, 120)),
+        ("purple", "ROXA",     (168, 100, 255)),
+        ("pink",   "ROSA",     (255, 110, 170)),
+        ("silver", "PRATA",    (205, 213, 224)),
+    )
+
+    # ----- modelos de raquete (travas de seguranca) -----
+    MODEL_HEIGHT_SAFETY = 2.0
+    MODEL_MAGNET_SAFETY = 3.0
+    MODEL_HEIGHT_MIN = 0.6
+
     # ----- bola -----
     BALL_RADIUS = 9
     BALL_SPEED = 420
@@ -66,7 +94,7 @@ class Settings:
 
 
 
-  # ----- fases -----
+# ----- fases -----
     LEVEL_AI_SPEED_STEP = 70
     LEVEL_AI_REACTION_STEP = 0.04
     LEVEL_AI_SPEED_MAX = 1150
